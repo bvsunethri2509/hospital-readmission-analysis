@@ -24998,4 +24998,3 @@ age,time_in_hospital,n_lab_procedures,n_procedures,n_medications,n_outpatient,n_
 [80-90),2,66,0,24,0,0,0,Missing,Digestive,Injury,Other,no,high,yes,yes,yes
 [70-80),5,12,0,6,0,1,0,Missing,Other,Other,Other,normal,no,no,no,yes
 [70-80),2,61,3,15,0,0,0,Family/GeneralPractice,Respiratory,Diabetes,Other,no,no,yes,yes,no
-[50-60),10,37,1,24,0,0,0,Missing,Other,Diabetes,Circulatory,no,no,no,no,yes
