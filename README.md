@@ -122,3 +122,49 @@ All three methods converge on the same finding: **prior hospital utilization is 
 - **Python** — pandas, scikit-learn, matplotlib
 - **lifelines** — Kaplan-Meier survival analysis
 - **scikit-learn** — K-Means clustering, Logistic Regression, model evaluation
+
+---
+
+## Project Structure
+
+```text
+hospital_readmission_analysis/
+  data.py       # Dataset loading and target cleaning
+  eda.py        # Exploration summaries and plots
+  survival.py   # Kaplan-Meier survival analysis
+  clustering.py # Scaling, elbow plot, and k-means clustering
+  modeling.py   # Logistic regression training and evaluation
+main.py         # Runs the complete analysis
+app.py          # Streamlit interface for single-patient inference
+train_model.py  # Trains and saves the inference model
+requirements.txt
+```
+
+## Run the Analysis
+
+```bash
+python -m pip install -r requirements.txt
+python main.py
+```
+
+Train the model on the full dataset and save it to `readmission_model.pkl`:
+
+```bash
+python train_model.py
+```
+
+Then open the inference interface, which loads the saved model without retraining:
+
+```bash
+python -m streamlit run app.py
+```
+
+The app accepts one patient's feature values and displays the saved logistic
+regression prediction plus the assigned K-Means patient cluster, that
+cluster's observed readmission rate, and its average feature profile. It also
+shows a comparison table with the size, historical readmission rate, and
+average numeric feature values for every cluster. Run `python train_model.py`
+again after changing the dataset or model-training code. The `.pkl` file is a
+local generated artifact and is excluded from Git.
+Only load this pickle if it was created by this project's training script;
+pickle files from untrusted sources can execute code when loaded.
